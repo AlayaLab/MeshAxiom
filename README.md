@@ -52,7 +52,7 @@ The **[3D asset library](https://alaya-lab.github.io/MeshAxiom/space-kit.html)**
 - [x] Interactive 3D asset library and asset downloads
 - [x] MeshAxiom-Base Exact inference code (release candidate)
 - [x] Public model weights
-- [x] [Paper and citation](papers/README.md)
+- [x] Paper
 - [ ] MeshAxiom workflow tools and documentation
 
 The code includes CLI, Python, agent and local upload interfaces, with separate material tools. The Hugging Face model repository is public. The Base recipe uses vertex EMA 100K, topology EMA 10K and VAE EMA 30K. Version `0.2.0.dev2` passes 95 CPU tests and a bounded H200 check: reference and Exact produce identical geometry files for one image at 4K and 8K requests, including resident worker reuse. See [validation](VALIDATION.json). The authors' license assignment remains pending.
