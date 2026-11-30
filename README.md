@@ -4,6 +4,7 @@
 
 **[AlayaLab](https://github.com/AlayaLab)**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.36484-b31b1b)](https://arxiv.org/abs/2611.36484)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-FFD21E)](https://huggingface.co/AlayaLab/MeshAxiom-Base)
 [![Code](https://img.shields.io/badge/Code-GitHub-24292F)](https://github.com/AlayaLab/MeshAxiom)
 [![Project Page](https://img.shields.io/badge/Project-Page-1683D8)](https://alaya-lab.github.io/MeshAxiom/)
@@ -19,7 +20,7 @@
 
 MeshAxiom connects compact, explicit 3D meshes to persistent asset records and programmable scene state. **MeshAxiom-Base** turns a single image and a requested face budget into a native triangle mesh. File-based tools let programs and agents inspect and revise these assets, reuse them as modules, and control scene transforms, motion and cameras.
 
-This is the official repository for the MeshAxiom model and workflow. The project website and interactive asset library are available now; Exact inference code is included below as a release candidate. Model weights are publicly available in the [MeshAxiom-Base repository on Hugging Face](https://huggingface.co/AlayaLab/MeshAxiom-Base); the paper and remaining workflow tools will follow.
+This is the official repository for the MeshAxiom model and workflow. The project website and interactive asset library are available now; Exact inference code is included below as a release candidate. Model weights are publicly available in the [MeshAxiom-Base repository on Hugging Face](https://huggingface.co/AlayaLab/MeshAxiom-Base). The remaining workflow tools will follow.
 
 ## Agent-Native 3D Authoring
 
@@ -52,8 +53,8 @@ The **[3D asset library](https://alaya-lab.github.io/MeshAxiom/space-kit.html)**
 - [x] Interactive 3D asset library and asset downloads
 - [x] MeshAxiom-Base Exact inference code (release candidate)
 - [x] Public model weights
-- [ ] MeshAxiom workflow and tools
-- [ ] Paper and workflow documentation
+- [x] [Paper and citation](papers/README.md)
+- [ ] MeshAxiom workflow tools and documentation
 
 The code includes CLI, Python, agent and local upload interfaces, with separate material tools. The Hugging Face model repository is public. The Base recipe uses vertex EMA 100K, topology EMA 10K and VAE EMA 30K. Version `0.2.0.dev2` passes 95 CPU tests and a bounded H200 check: reference and Exact produce identical geometry files for one image at 4K and 8K requests, including resident worker reuse. See [validation](VALIDATION.json). The authors' license assignment remains pending.
 

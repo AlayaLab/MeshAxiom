@@ -1,6 +1,6 @@
 # MeshAxiom-Base model card
 
-MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds.
+[MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds](https://arxiv.org/abs/2611.36484).
 
 The single released recipe is vertex EMA 100K, topology EMA 10K, topology VAE EMA
 30K. Inference uses Sho Kuno's Exact implementation with the same tensors,
