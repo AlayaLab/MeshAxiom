@@ -23,7 +23,7 @@ Explore 123 downloadable meshes and 19 assemblies in the [3D asset library](http
 
 ## Release Status
 
-**2026-11-30** — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance. [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base) · [Release notes](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
+> **2026-11-30 — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance.** [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base)
 
 - [x] Project website and Space Saga showcase
 - [x] Interactive 3D asset library and asset downloads

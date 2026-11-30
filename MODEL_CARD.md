@@ -46,7 +46,7 @@ uses separately acquired RealESRGAN weights. See [materials](docs/MATERIALS.md).
 
 ## Validation and release status
 
-**2026-11-30** — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance. [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base) · [Release notes](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
+> **2026-11-30 — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance.** [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base)
 
 On 384 validation objects at 4K and 8K requested faces, mean rigid-aligned Chamfer distance fell by 2.18% and mean face-count error fell from 8.73% to 7.95% relative to the 180K/10K/30K reference. The 95% interval for the raw Chamfer change includes zero. This comparison used the 180K reference and provides no direct comparison to the previous public 100K model. [Validation record](VALIDATION.json)
 

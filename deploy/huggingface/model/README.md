@@ -22,7 +22,7 @@ MeshAxiom-Base generates a triangle mesh from one image and a target face count.
 
 ## Latest release
 
-**2026-11-30** — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance. [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base) · [Release notes](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
+> **2026-11-30 — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance.** [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base)
 
 ## Usage
 
