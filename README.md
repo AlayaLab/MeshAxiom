@@ -50,7 +50,7 @@ The **[3D asset library](https://alaya-lab.github.io/MeshAxiom/space-kit.html)**
 
 - [x] Project website and Space Saga showcase
 - [x] Interactive 3D asset library and asset downloads
-- [x] MeshAxiom-Base Exact inference code (release candidate)
+- [x] MeshAxiom-Base Exact inference code
 - [x] Public model weights
 - [x] Paper
 - [ ] MeshAxiom workflow tools and documentation
