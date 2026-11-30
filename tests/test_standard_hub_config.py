@@ -11,7 +11,7 @@ import pytest
 
 from meshaxiom.config import load_config
 from meshaxiom.contracts import MeshAxiomError
-from meshaxiom.hub import download_model, model_config
+from meshaxiom.hub import PREVIOUS_WEIGHTS, download_model, model_config
 from test_hub_layout_regressions import make_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +31,22 @@ def standard_snapshot(tmp_path, *, layout="regular", legacy=True):
     if not legacy:
         (snapshot / "meshaxiom.json").unlink()
     return directory, snapshot, config
+
+
+def test_previous_pinned_snapshot_requires_its_original_topology(tmp_path):
+    directory, snapshot, config = standard_snapshot(tmp_path)
+    geometry = config["geometry"]
+    new_topology = geometry["topology_checkpoint"].copy()
+    for name, expected in PREVIOUS_WEIGHTS.items():
+        geometry[name].update({key: expected[key] for key in ("sha256", "step", "weights")})
+    canonical = snapshot / "config.json"
+    canonical.write_text(json.dumps(config))
+    assert model_config(directory)["geometry"]["vertex_checkpoint"]["step"] == 100000
+
+    geometry["topology_checkpoint"] = new_topology
+    canonical.write_text(json.dumps(config))
+    with pytest.raises(MeshAxiomError, match="topology_checkpoint"):
+        model_config(directory)
 
 
 @pytest.mark.parametrize("layout", ["regular", "all-symlinks"])

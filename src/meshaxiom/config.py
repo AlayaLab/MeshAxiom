@@ -12,7 +12,6 @@ from pathlib import Path
 from .contracts import MeshAxiomError, file_binding
 
 _VERIFIED = {}
-_GEOMETRY_STEPS = {"vertex_checkpoint": 100000, "topology_checkpoint": 10000, "vae_checkpoint": 30000}
 
 def load_config(value):
     if isinstance(value, dict):
@@ -91,7 +90,9 @@ def check_assets(config, operation, *, verify_hashes=True):
     checks = []
     if operation == "geometry":
         group = config.get("geometry", {})
-        for name, step in _GEOMETRY_STEPS.items():
+        from .hub import weights_for_geometry
+        for name, expected in weights_for_geometry(group).items():
+            step = expected["step"]
             row = group.get(name)
             if not isinstance(row, dict) or row.get("step") != step or row.get("weights") != "ema":
                 raise MeshAxiomError(f"{name} must declare step {step} and EMA weights")

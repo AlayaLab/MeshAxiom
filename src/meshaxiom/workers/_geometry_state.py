@@ -40,8 +40,10 @@ def load(request, stage, *, exact=True):
         from meshaxiom_core.models.octree_dit import VertexModel
         ck, artifact = checkpoint(request["config"]["geometry"]["vertex_checkpoint"], "vertex")
         cfg = Cfg(ck["cfg"])
-        if cfg.get_path("condition.type") != "image" or cfg.get_path("condition.fusion") is not None or cfg.get_path("depth") != 9:
-            raise ValueError("Released vertex model requires D9 and image conditioning")
+        expected_condition = {100000: ("image", None), 250000: ("multi", "concat")}
+        condition = (cfg.get_path("condition.type"), cfg.get_path("condition.fusion"))
+        if cfg.get_path("depth") != 9 or condition != expected_condition.get(ck["step"]):
+            raise ValueError("Vertex conditioning does not match its released D9 checkpoint")
         # Match the original worker: override local processor/model before construction.
         image_pixels(cfg, request)
         with offline_encoder(request["config"]["geometry"]["image_model"]):

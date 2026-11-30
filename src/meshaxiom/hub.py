@@ -5,7 +5,7 @@ import re
 
 from .contracts import MeshAxiomError
 
-EXPECTED_WEIGHTS = {
+PREVIOUS_WEIGHTS = {
     "vertex_checkpoint": {"file": "vertex-ema.pt", "step": 100000, "weights": "ema", "size": 9421814821,
                           "sha256": "7743cc03ad05abcadab204b8a00f7d312ad2b26d7de1eb64ba009a75c12054f2"},
     "topology_checkpoint": {"file": "topology-ema.pt", "step": 10000, "weights": "ema", "size": 9423507316,
@@ -13,6 +13,22 @@ EXPECTED_WEIGHTS = {
     "vae_checkpoint": {"file": "vae-ema.pt", "step": 30000, "weights": "ema", "size": 446157647,
                        "sha256": "7d6833425af71e923756d2ebdb2863e704857bffb8b365ab0c2f5ec3bfb6f4bd"},
 }
+
+EXPECTED_WEIGHTS = {
+    "vertex_checkpoint": {"file": "vertex-ema.pt", "step": 250000, "weights": "ema", "size": 11235426186,
+                          "sha256": "93fa2d8e271d426549df11b8ee83c66626c833882786fdb53efd88ad7a76efa6"},
+    "topology_checkpoint": {"file": "topology-ema.pt", "step": 11000, "weights": "ema", "size": 9423466261,
+                            "sha256": "f31b659ebb6e50b613954bb5f46cd96f3834d81e161064f87d2bb1b6dcff327e"},
+    "vae_checkpoint": PREVIOUS_WEIGHTS["vae_checkpoint"],
+}
+
+
+def weights_for_geometry(geometry):
+    """Choose a complete released combination, including for pinned historical snapshots."""
+    vertex = geometry.get("vertex_checkpoint")
+    if isinstance(vertex, dict) and vertex.get("step") == PREVIOUS_WEIGHTS["vertex_checkpoint"]["step"]:
+        return PREVIOUS_WEIGHTS
+    return EXPECTED_WEIGHTS
 
 DOWNLOAD_FILES = ["weights/" + row["file"] for row in EXPECTED_WEIGHTS.values()] + [
     "config.json", "meshaxiom.json", "model_index.json", "SHA256SUMS", "README.md", "LICENSE.md", "WEIGHTS.json", "VALIDATION.json",
@@ -47,7 +63,8 @@ def model_config(directory, *, device="cuda:0"):
         raise MeshAxiomError("Model geometry configuration must be an object")
     # Validate the declared snapshot entries before following normal Hub cache
     # symlinks. The resulting blob files legitimately live outside snapshots/.
-    for key, expected in EXPECTED_WEIGHTS.items():
+    weights = weights_for_geometry(declared_geometry)
+    for key, expected in weights.items():
         row = declared_geometry.get(key, {})
         _require_snapshot_entry(row.get("path") if isinstance(row, dict) else None,
                                 Path("weights") / expected["file"])
@@ -56,7 +73,7 @@ def model_config(directory, *, device="cuda:0"):
     geometry = config.get("geometry", {})
     if geometry.get("implementation") != "exact":
         raise MeshAxiomError("This release supports only the Exact implementation")
-    for key, expected in EXPECTED_WEIGHTS.items():
+    for key, expected in weights.items():
         row = geometry.get(key, {})
         if any(row.get(name) != expected[name] for name in ["sha256", "step", "weights"]):
             raise MeshAxiomError("Downloaded model is not the released Base EMA recipe: " + key)
