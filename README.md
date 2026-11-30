@@ -87,6 +87,6 @@ Open `http://127.0.0.1:7860` to upload an image and download the generated mesh.
 
 ## Acknowledgements
 
-MeshAxiom-Base’s geometry pipeline reimplements the two-stage vertex and topology diffusion method described in the [Nexus paper](https://arxiv.org/abs/2607.13563). We thank the Nexus authors for this foundation and Sho Kuno for the Exact inference acceleration.
+MeshAxiom-Base’s geometry pipeline reimplements the two-stage vertex and topology diffusion method described in [Nexus](https://arxiv.org/abs/2607.13563). We thank the Nexus authors for this foundation and Sho Kuno for the Exact inference acceleration.
 
 [License](LICENSE.md) · [Third-party notices](docs/THIRD_PARTY.md)
