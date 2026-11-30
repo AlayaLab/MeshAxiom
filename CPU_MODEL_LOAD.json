@@ -1,13 +1,61 @@
 {
   "status": "PASS",
   "model": "MeshAxiom-Base",
-  "step": 100000,
-  "strict_state_keys": 829,
-  "all_loaded_tensors_exact": true,
-  "device": "cpu",
+  "scope": "PyTorch archive loading and storage verification.",
   "forward_calls": 0,
-  "optimizer_included": false,
-  "conditioning": "image",
-  "condition_fusion": null,
-  "scope": "Fresh strict CPU load of the 100K vertex model; topology and VAE files are unchanged and were exercised in the accompanying GPU check."
+  "archive_metadata": [
+    {
+      "kind": "vertex",
+      "step": 250000,
+      "ema_tensor_count": 955,
+      "weights_only": true,
+      "mmap": true,
+      "map_location": "meta",
+      "pytorch_version": "2.7.1+cu128"
+    },
+    {
+      "kind": "topology",
+      "step": 11000,
+      "ema_tensor_count": 830,
+      "weights_only": true,
+      "mmap": true,
+      "map_location": "meta",
+      "pytorch_version": "2.7.1+cu128"
+    },
+    {
+      "kind": "vae",
+      "step": 30000,
+      "ema_tensor_count": 343,
+      "weights_only": true,
+      "mmap": true,
+      "map_location": "meta",
+      "pytorch_version": "2.7.1+cu128"
+    }
+  ],
+  "cpu_storage_checks": [
+    {
+      "component": "vertex",
+      "tensors_checked": 955,
+      "device": "cpu",
+      "memory_mapped": true,
+      "method": "compare first and last bytes of each contiguous EMA tensor to its verified archive storage",
+      "forward_calls": 0
+    },
+    {
+      "component": "topology",
+      "tensors_checked": 830,
+      "device": "cpu",
+      "memory_mapped": true,
+      "method": "compare first and last bytes of each contiguous EMA tensor to its verified archive storage",
+      "forward_calls": 0
+    },
+    {
+      "component": "vae",
+      "tensors_checked": 343,
+      "device": "cpu",
+      "memory_mapped": true,
+      "method": "compare first and last bytes of each contiguous EMA tensor to its verified archive storage",
+      "forward_calls": 0
+    }
+  ]
 }

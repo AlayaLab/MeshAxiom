@@ -1,278 +1,535 @@
 {
-  "status": "PASS",
   "model": "MeshAxiom-Base",
+  "release": "base-250k-11k-30k",
+  "announced": "2026-11-30 23:02 JST (14:02 UTC)",
   "implementation": "exact",
-  "code_version": "0.2.0.dev2",
-  "recipe": {
-    "vertex_step": 100000,
-    "topology_step": 10000,
-    "vae_step": 30000,
-    "weights": "ema",
-    "vertex_conditioning": "image",
-    "vertex_condition_fusion": null
+  "ema_steps": {
+    "vertex": 250000,
+    "topology": 11000,
+    "vae": 30000
   },
-  "tensor_counts": {
-    "vertex": 829,
-    "topology": 830,
-    "vae": 343,
-    "total": 2002
-  },
-  "weights": {
-    "status": "PASS",
-    "model": "MeshAxiom-Base",
-    "implementation": "exact",
-    "files": [
+  "archive_validation": {
+    "all_ema_tensors_verified": 2128,
+    "weights": "WEIGHTS.json",
+    "topology_vae_byte_identical_to_previous_release": true,
+    "pytorch_load": [
       {
         "kind": "vertex",
-        "file": "weights/vertex-ema.pt",
-        "step": 100000,
-        "weights": "ema",
-        "tensor_count": 829,
-        "all_tensor_values_and_dtypes_equal": true,
-        "only_metadata_changes": [
-          "inference-only configuration; training paths omitted"
-        ],
-        "source_sha256": "d660061c7ea74a2e3f7fa5f60ef5671fcde13d0f5efd00c7e2fecb68db7b9544",
-        "sha256": "7743cc03ad05abcadab204b8a00f7d312ad2b26d7de1eb64ba009a75c12054f2",
-        "size": 9421814821
+        "step": 250000,
+        "ema_tensor_count": 955,
+        "weights_only": true,
+        "mmap": true,
+        "map_location": "meta",
+        "pytorch_version": "2.7.1+cu128"
       },
       {
         "kind": "topology",
-        "file": "weights/topology-ema.pt",
-        "step": 10000,
-        "weights": "ema",
-        "tensor_count": 830,
-        "all_tensor_values_and_dtypes_equal": true,
-        "only_metadata_changes": [
-          "v113.version"
-        ],
-        "source_sha256": "3818846563217c1d6819c8c9dbf7d8b8cc43b7a6cd2e96d6b37b576fe147ef45",
-        "sha256": "7fb0c7cc2035616f811326d3e64c1393de39d8f652ab7aa122ab84a987d2a19f",
-        "size": 9423507316
+        "step": 11000,
+        "ema_tensor_count": 830,
+        "weights_only": true,
+        "mmap": true,
+        "map_location": "meta",
+        "pytorch_version": "2.7.1+cu128"
       },
       {
         "kind": "vae",
-        "file": "weights/vae-ema.pt",
         "step": 30000,
-        "weights": "ema",
-        "tensor_count": 343,
-        "all_tensor_values_and_dtypes_equal": true,
-        "only_metadata_changes": [],
-        "source_sha256": "7d6833425af71e923756d2ebdb2863e704857bffb8b365ab0c2f5ec3bfb6f4bd",
-        "sha256": "7d6833425af71e923756d2ebdb2863e704857bffb8b365ab0c2f5ec3bfb6f4bd",
-        "size": 446157647
+        "ema_tensor_count": 343,
+        "weights_only": true,
+        "mmap": true,
+        "map_location": "meta",
+        "pytorch_version": "2.7.1+cu128"
       }
     ],
-    "scope": "All 829 vertex EMA tensors exactly match the evaluated 100K checkpoint; topology and VAE files retain their previous identities."
-  },
-  "cpu_tests": {
-    "status": "PASS",
-    "passed": 95
-  },
-  "cpu_vertex_load": {
-    "status": "PASS",
-    "model": "MeshAxiom-Base",
-    "step": 100000,
-    "strict_state_keys": 829,
-    "all_loaded_tensors_exact": true,
-    "device": "cpu",
-    "forward_calls": 0,
-    "optimizer_included": false,
-    "conditioning": "image",
-    "condition_fusion": null
-  },
-  "environment": {
-    "python": "3.12.3",
-    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
-    "cuda_runtime": "12.8",
-    "packages": {
-      "transformers": "4.57.3",
-      "numpy": "1.26.4",
-      "trimesh": "4.10.1",
-      "huggingface-hub": "0.36.2"
+    "cpu_storage_checks": [
+      {
+        "component": "vertex",
+        "tensors_checked": 955,
+        "device": "cpu",
+        "memory_mapped": true,
+        "method": "compare first and last bytes of each contiguous EMA tensor to its verified archive storage",
+        "forward_calls": 0
+      },
+      {
+        "component": "topology",
+        "tensors_checked": 830,
+        "device": "cpu",
+        "memory_mapped": true,
+        "method": "compare first and last bytes of each contiguous EMA tensor to its verified archive storage",
+        "forward_calls": 0
+      },
+      {
+        "component": "vae",
+        "tensors_checked": 343,
+        "device": "cpu",
+        "memory_mapped": true,
+        "method": "compare first and last bytes of each contiguous EMA tensor to its verified archive storage",
+        "forward_calls": 0
+      }
+    ],
+    "public_loader": {
+      "hub_configuration_validated": true,
+      "component_steps": [
+        250000,
+        11000,
+        30000
+      ],
+      "sha256_verified": true
     }
   },
-  "gpu_identity": {
-    "status": "PASS",
-    "device": "NVIDIA H200",
-    "input_sha256": "c1289d1201f221148aa7f36f902b5ab66dba4f5ff6ed4efa060f1a363f63d86d",
-    "face_requests": [
+  "historical_paired_validation": {
+    "evaluation_date": "2026-11-04",
+    "objects": 384,
+    "meshes": 768,
+    "requested_faces": [
       4000,
       8000
     ],
-    "vertex_seed": 2026082301,
-    "topology_seed": 1574365204,
-    "mbr": 8,
-    "steps": 20,
-    "comparisons": {
+    "reference_ema_steps": {
+      "vertex": 180000,
+      "topology": 10000,
+      "vae": 30000
+    },
+    "bootstrap": {
+      "unit": "UID, both budgets together",
+      "draws": 5000,
+      "seed": 2026102291
+    },
+    "repeated_validation": true,
+    "overall": {
+      "boundary_edges": {
+        "reference_180k": 428.046875,
+        "C": 429.38671875,
+        "relative_change_percent": 0.3130133235991872,
+        "paired_UID_ci95_percent": [
+          -4.292670290883233,
+          4.843555464940987
+        ]
+      },
+      "cd": {
+        "reference_180k": 0.050072996316343606,
+        "C": 0.048676226962959285,
+        "relative_change_percent": -2.789466291491771,
+        "paired_UID_ci95_percent": [
+          -6.14397994100365,
+          0.21345128356040224
+        ]
+      },
+      "components": {
+        "reference_180k": 17.490885416666668,
+        "C": 17.618489583333332,
+        "relative_change_percent": 0.7295466388743899,
+        "paired_UID_ci95_percent": [
+          -3.7277560643767633,
+          5.25586037300719
+        ]
+      },
+      "face_count": {
+        "reference_180k": 6492.380208333333,
+        "C": 6451.524739583333,
+        "relative_change_percent": -0.629283366638933,
+        "paired_UID_ci95_percent": [
+          -0.9710729236104795,
+          -0.27841008220661323
+        ]
+      },
+      "face_request_relative_error": {
+        "reference_180k": 0.08731136067708334,
+        "C": 0.0795244140625,
+        "relative_change_percent": -8.918594961980908,
+        "paired_UID_ci95_percent": [
+          -12.718056302178075,
+          -4.947443248135017
+        ]
+      },
+      "hd": {
+        "reference_180k": 0.2913414797123311,
+        "C": 0.2888692433295857,
+        "relative_change_percent": -0.8485699960014248,
+        "paired_UID_ci95_percent": [
+          -3.485470048740677,
+          1.6431202817727646
+        ]
+      },
+      "raw_zero_area_faces": {
+        "reference_180k": 6.59375,
+        "C": 6.815104166666667,
+        "relative_change_percent": 3.3570300157977906,
+        "paired_UID_ci95_percent": [
+          -3.482614199282981,
+          10.453961214174312
+        ]
+      },
+      "rigid_aligned_cd": {
+        "reference_180k": 0.03258005669985736,
+        "C": 0.03186832505325076,
+        "relative_change_percent": -2.184562332605511,
+        "paired_UID_ci95_percent": [
+          -4.326849178292098,
+          -0.05598911083550369
+        ]
+      },
+      "vertex_count": {
+        "reference_180k": 3367.58984375,
+        "C": 3346.4895833333335,
+        "relative_change_percent": -0.6265685964051415,
+        "paired_UID_ci95_percent": [
+          -0.9314476693320758,
+          -0.3148305444962984
+        ]
+      }
+    },
+    "by_budget": {
       "4000": {
-        "status": "PASS",
-        "files": {
-          "vertices.npz": {
-            "equal": true,
-            "size": 7792,
-            "sha256": "53bc0533866a05d3ee771f519a7de292d4b3da0a1f09111bbb07b9432c8409fe"
-          },
-          "topology.npz": {
-            "equal": true,
-            "size": 79907,
-            "sha256": "17270c21e13a1b4e9bb5b712efe4bc2eaafcc3ed579968725e9e80edc99dec97"
-          },
-          "mesh.obj": {
-            "equal": true,
-            "size": 165722,
-            "sha256": "e94cfa2e57360ea3be7e081d5ad2dfc667aa4c5b82e67457f1472b11f49b1cc7"
-          },
-          "mesh.json": {
-            "equal": true,
-            "size": 382849,
-            "sha256": "07037c8a9998fedb30db46e827a040adf11894c9a75d3a4d5f1eddf23814b616"
-          }
+        "boundary_edges": {
+          "reference_180k": 233.6796875,
+          "C": 250.9140625,
+          "relative_change_percent": 7.3752131322924575,
+          "paired_UID_ci95_percent": [
+            -0.13585597392522822,
+            14.991977529326547
+          ]
+        },
+        "cd": {
+          "reference_180k": 0.05115868868545446,
+          "C": 0.04964603606476659,
+          "relative_change_percent": -2.9567853663886923,
+          "paired_UID_ci95_percent": [
+            -7.245564507227327,
+            0.7055528082211324
+          ]
+        },
+        "components": {
+          "reference_180k": 16.953125,
+          "C": 16.721354166666668,
+          "relative_change_percent": -1.367127496159748,
+          "paired_UID_ci95_percent": [
+            -7.419597003168611,
+            5.164908357443287
+          ]
+        },
+        "face_count": {
+          "reference_180k": 4248.138020833333,
+          "C": 4259.861979166667,
+          "relative_change_percent": 0.27597875294631535,
+          "paired_UID_ci95_percent": [
+            -0.27091470401418377,
+            0.8535523953510554
+          ]
+        },
+        "face_request_relative_error": {
+          "reference_180k": 0.08054492187500001,
+          "C": 0.07456705729166667,
+          "relative_change_percent": -7.421777120363416,
+          "paired_UID_ci95_percent": [
+            -13.37408535317204,
+            -0.9241114918018142
+          ]
+        },
+        "hd": {
+          "reference_180k": 0.2970191298880343,
+          "C": 0.2938537023616057,
+          "relative_change_percent": -1.0657318697357532,
+          "paired_UID_ci95_percent": [
+            -4.772323325054162,
+            2.4535093127246683
+          ]
+        },
+        "raw_zero_area_faces": {
+          "reference_180k": 2.9947916666666665,
+          "C": 3.1276041666666665,
+          "relative_change_percent": 4.434782608695653,
+          "paired_UID_ci95_percent": [
+            -6.858477870813403,
+            16.950544501760398
+          ]
+        },
+        "rigid_aligned_cd": {
+          "reference_180k": 0.03346406507623067,
+          "C": 0.03257738137809827,
+          "relative_change_percent": -2.64965925721381,
+          "paired_UID_ci95_percent": [
+            -5.624442348038427,
+            0.32643701447386786
+          ]
+        },
+        "vertex_count": {
+          "reference_180k": 2216.03125,
+          "C": 2225.2083333333335,
+          "relative_change_percent": 0.4141224693168688,
+          "paired_UID_ci95_percent": [
+            -0.07804179931452852,
+            0.9262611424393038
+          ]
         }
       },
       "8000": {
-        "status": "PASS",
-        "files": {
-          "vertices.npz": {
-            "equal": true,
-            "size": 16437,
-            "sha256": "2efd98849db5c0a7cd5b1992921edf522ac54b3d77e66e8aac9cb9257e1acc51"
-          },
-          "topology.npz": {
-            "equal": true,
-            "size": 178198,
-            "sha256": "6e9388958fa22dcaec299a1b2a224d0f34fd7de06ac3e2581fe1537f603600bf"
-          },
-          "mesh.obj": {
-            "equal": true,
-            "size": 364255,
-            "sha256": "956535fde710ae588bbfb744aa622c170665c4a697d5cca0811c31c91c69d5fc"
-          },
-          "mesh.json": {
-            "equal": true,
-            "size": 830713,
-            "sha256": "7182cdb4e044d21546223b01627f26e2f6ccf608318281b4441ddd747ecc236e"
-          }
+        "boundary_edges": {
+          "reference_180k": 622.4140625,
+          "C": 607.859375,
+          "relative_change_percent": -2.3384252344073597,
+          "paired_UID_ci95_percent": [
+            -7.395291372044561,
+            2.9322413869448827
+          ]
+        },
+        "cd": {
+          "reference_180k": 0.04898730394723275,
+          "C": 0.04770641786115198,
+          "relative_change_percent": -2.6147307217814997,
+          "paired_UID_ci95_percent": [
+            -6.978852885003286,
+            1.2543867079079156
+          ]
+        },
+        "components": {
+          "reference_180k": 18.028645833333332,
+          "C": 18.515625,
+          "relative_change_percent": 2.701141123790274,
+          "paired_UID_ci95_percent": [
+            -3.540541075846921,
+            9.110832160894242
+          ]
+        },
+        "face_count": {
+          "reference_180k": 8736.622395833334,
+          "C": 8643.1875,
+          "relative_change_percent": -1.0694624489882343,
+          "paired_UID_ci95_percent": [
+            -1.4374378759781625,
+            -0.6949962631004277
+          ]
+        },
+        "face_request_relative_error": {
+          "reference_180k": 0.09407779947916668,
+          "C": 0.08448177083333334,
+          "relative_change_percent": -10.200098959540771,
+          "paired_UID_ci95_percent": [
+            -14.17127944878583,
+            -5.940669216498513
+          ]
+        },
+        "hd": {
+          "reference_180k": 0.285663829536628,
+          "C": 0.28388478429756575,
+          "relative_change_percent": -0.6227758137766437,
+          "paired_UID_ci95_percent": [
+            -3.900236563021018,
+            2.5266953155097687
+          ]
+        },
+        "raw_zero_area_faces": {
+          "reference_180k": 10.192708333333334,
+          "C": 10.502604166666666,
+          "relative_change_percent": 3.0403679100664105,
+          "paired_UID_ci95_percent": [
+            -4.808977864189858,
+            11.409914918634152
+          ]
+        },
+        "rigid_aligned_cd": {
+          "reference_180k": 0.03169604832348405,
+          "C": 0.031159268728403244,
+          "relative_change_percent": -1.693522137531256,
+          "paired_UID_ci95_percent": [
+            -4.585808976242714,
+            1.2322260544220611
+          ]
+        },
+        "vertex_count": {
+          "reference_180k": 4519.1484375,
+          "C": 4467.770833333333,
+          "relative_change_percent": -1.1368868466531068,
+          "paired_UID_ci95_percent": [
+            -1.4824219218492463,
+            -0.7924688610118524
+          ]
         }
       }
     },
-    "resident_workers_reused": true,
-    "all_own_workers_exited": true,
-    "scope": "One prepared image, two face requests, fixed seeds and this software stack; no current-checkpoint speed benchmark."
-  },
-  "source_sha256": {
-    "src/meshaxiom/__init__.py": "1e2ea7cc8d2dd06013f1e1c1fa676694c8ec0aafa41e21a84fae7ab7ba0b3e54",
-    "src/meshaxiom/cli.py": "6645a900758c56f4ba4a6275ecc2fea882082f1f92764482b5acaaa10278abbd",
-    "src/meshaxiom/config.py": "775beca8b412e0c4e261c660e567951a4537eae9e9b980cac4882ac43afaf74d",
-    "src/meshaxiom/contracts.py": "4f4a2fa13f806d5f8c8e8cd948c31022485d11a78816715ba55a80f3e6fc3c66",
-    "src/meshaxiom/hub.py": "79204b01b6dd12699d751079ae26493c714b486942ffd3e077d35b7c2f032652",
-    "src/meshaxiom/material_backend/__init__.py": "3e7b48f127d6b6197bb29f92f6021b39b9ffa618e80ddfb19b8f34245471b870",
-    "src/meshaxiom/material_backend/alignment.py": "ddb7a238aa36fa02c008adc212155e04cd222be0ebeefc2a660c415d52678d57",
-    "src/meshaxiom/material_backend/geometry.py": "db1bf37640d55d1a69db7f69c63cf482bdc3e79938b0120fb9048c43dd2ead35",
-    "src/meshaxiom/material_backend/pixal.py": "2fa924f04360f387d8c35c5217ef356955b9773475e4acf75df5f0713e237f43",
-    "src/meshaxiom/material_backend/superresolution.py": "b5dca36ac4a0457eb67677ebebe8b5765a6fe44368b3452c4ae2effd1a848982",
-    "src/meshaxiom/pipeline.py": "e8a1f08d0b0d60bf70457f561bdbe3915af399e63f09ab5eac8e67d2d370b242",
-    "src/meshaxiom/preprocess.py": "d06b4c13680d7ae69d8da11429334cb2f612cc6a947af4bfa9b768f9c53c5475",
-    "src/meshaxiom/server.py": "4436c6c73911c0fe3f490c5d8562fcb452522ac20d4f41627db0bd824d1a47ce",
-    "src/meshaxiom/session.py": "9fa6f1ddf43f7d72088795f6f2a6d987f534c41734890a7342ef00b41c52a4fe",
-    "src/meshaxiom/tools.py": "3d6ca73c56a0fb63cdad3c837baa20445271f357d919abe4e2c1a3eb2f7b2167",
-    "src/meshaxiom/vendor/__init__.py": "3af1ed55a3edc1d6a309aee82426d0c31247a7395d441c35218115075c1101b4",
-    "src/meshaxiom/vendor/kuno/__init__.py": "bd4170391fcc9cece92cfe90c83d26badc816ec4e60266e47e79fff8e82c47b9",
-    "src/meshaxiom/vendor/kuno/p4_vertex_engine.py": "1016132a661f931bf5416a4017f7cc696a7cdb86cbd27324f7b4c8588c913f27",
-    "src/meshaxiom/vendor/kuno/p5_post_fast.py": "92890fabd628ea05e9a4028bcbb5ab53c64b143dc93eacaec3002f789d7f9aca",
-    "src/meshaxiom/vendor/kuno/p7_exact_backend.py": "1c61ddf6f651f2b27feebcbb7a4f27ee899993ace262d0cf6ab88da5e5ab2aa5",
-    "src/meshaxiom/vendor/kuno/topo_fast.py": "b5d610b636ac1e0b96f6d9d3384ffaec97d59c8f675da1ab2760e36f918febec",
-    "src/meshaxiom/vendor/kuno/vertex_engine.py": "a0c2fb8adf320248d9d97ab1e09a06764ee8bfab9fed5f6eabbeb806384467de",
-    "src/meshaxiom/vendor/recipe/__init__.py": "3af1ed55a3edc1d6a309aee82426d0c31247a7395d441c35218115075c1101b4",
-    "src/meshaxiom/vendor/recipe/decode_policy90.py": "3a0da4b826f3a359187d91af6d69e0cf202b5efbeb233ecbc855201d2b3c1937",
-    "src/meshaxiom/vendor/recipe/gen_mbr128.py": "188ad31d9462345e71f3ff39229963fba8eddcc6ed485d7b135dae7a223a92e0",
-    "src/meshaxiom/vendor/recipe/mesh_utils90.py": "e55d1fb6f9e8421d538e578348c6b8a13823b5993956dc73cdc104715d278aee",
-    "src/meshaxiom/vendor/recipe/model118rich.py": "313d35a90f32f669b63f43530df30cf4fdf94a97551b45cb6b4875d0f1e87cc1",
-    "src/meshaxiom/vendor/recipe/orient_faces.py": "90458f3c690429d378a7a35e9e6d87944f1be2011f14ef2c85462bfcdfc325de",
-    "src/meshaxiom/vendor/recipe/runtime.py": "bd9883857a020df31973b2df0d524d425d209527b5a5a2a881a2e34d8854a7ca",
-    "src/meshaxiom/vendor/superresolution/__init__.py": "e2dc2b39ea89853eda532f298472d68e2a549e2d9d84b01995fda4f31d0ea650",
-    "src/meshaxiom/vendor/superresolution/arch_util.py": "7032b86c5ef8f8d5c9b22af89ae8dbe32033500f4d8cc9c2e14e57a46d69fb86",
-    "src/meshaxiom/vendor/superresolution/rrdbnet_arch.py": "928d0a8367794ef1ebe32517b511b1ffdc3be366bfcbdece44136b6a3f9a5193",
-    "src/meshaxiom/vendor/topology/__init__.py": "3af1ed55a3edc1d6a309aee82426d0c31247a7395d441c35218115075c1101b4",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/config.py": "1381bda8e7594e0b54840be343864beea0077f166edaee2e190757a03ccc52e4",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/data/mesh_ops.py": "c5c66bed4d539b81464ec46f6bc4779a9d4b2ee56665389728c9aeb598b9d545",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/diffusion/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/diffusion/flow.py": "d833a8b34cf721a84fc4e7808d706699175c4a6cb02164a3d9921aa2406a22b6",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/models/condition.py": "d54f95d2ddc559e24820391514c3496c5dd848d2cd9d2c2f49798acec35b05b3",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/models/fps.py": "8eefa997216503b9f0c86a596eb5f21d1d0298cbc13c132f46ecc0b13f7ee707",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/models/layers.py": "be13fba0516a58858b82b233a9f28b0aae4f05b1caceef403d4ad57e20dabb41",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/models/octree_dit.py": "62ed57f74ccf504a5878deb60d26fd56740970230d817dd0f4bd52d8d2084941",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/models/topo_dit.py": "de5dba6ac0ec8e799c32053364ff31049d809e0fee844b2db58e647680edf2f3",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/models/topo_vae.py": "3dfc795bc1cf9c1387291fdb4035cf8c319f85ae1b64279bafa91855bfb53633",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/sample.py": "c50833dafbc93e37931427eae376b25da65b1b59093f8a46c38cafdd873909ca",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/topology/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/topology/spacetime.py": "441ec2b60f190057c4c0c1ad517a049eff1a1b91680b04b7f552146b5481df26",
-    "src/meshaxiom/vendor/topology/meshaxiom_core/topology/streamed_edges.py": "313eed389c488bf4845f06c07ad0f04e21183c47547f0becf57ab8d4f106fe68",
-    "src/meshaxiom/vendor/vertex/__init__.py": "3af1ed55a3edc1d6a309aee82426d0c31247a7395d441c35218115075c1101b4",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/config.py": "1381bda8e7594e0b54840be343864beea0077f166edaee2e190757a03ccc52e4",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/data/mesh_ops.py": "c5c66bed4d539b81464ec46f6bc4779a9d4b2ee56665389728c9aeb598b9d545",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/diffusion/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/diffusion/flow.py": "d833a8b34cf721a84fc4e7808d706699175c4a6cb02164a3d9921aa2406a22b6",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/models/condition.py": "ab95c04d13a82de6a7334ae8bf5e42bbc58d1afb1c8c94f94e8864b2e40574be",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/models/fps.py": "70a0005a1b3ca0f8e1f768eeffabcefcab1f8cd05bf888c515709167b3485b21",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/models/fps_fast153.py": "002154485f0442311db110a2eadf6a2328d6bdf11be7e2e68f78b95084f309b6",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/models/layers.py": "cedc1ea3e048394c5568ee06d991ea8066f4687790f18aff6da3681771123680",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/models/octree_dit.py": "b8397cd291a9f323542b5fa52646365a447139491b98391879c8da8811bd27d9",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/models/posenc182.py": "28f7b375bcc2c9f855476f6d44298504d5fc5e8b3b28239dc2a739f9a7be9638",
-    "src/meshaxiom/vendor/vertex/meshaxiom_core/sample.py": "315f6881b51cafb32e0c851fb837627ce7661692169722d3426c2cefc68c4e84",
-    "src/meshaxiom/verification.py": "260f0baaa7eed584fb1e68e7f5857738f01688e2f0927c98158b589391bc6856",
-    "src/meshaxiom/workers/__init__.py": "d2e0cdc3af9ad149d72b6e554af62434d04fc3dbfc6531572e3c3b2b6a6fcf6a",
-    "src/meshaxiom/workers/_geometry_state.py": "a3c700ebc1ffd282d109fa454cee075304649cd23877b1388a5ae7fc778c2978",
-    "src/meshaxiom/workers/material.py": "65e11f200d48fc09d8f34039d784efebb0b94421fb15abf8e6ba55e540a1fa10",
-    "src/meshaxiom/workers/offline_encoder.py": "07f872b5f818955ac413ec7e0789f043f9369fbcd658f7faa69e2c6bde47219a",
-    "src/meshaxiom/workers/reference_topology.py": "0001650277dce2c860d4b5e28dd10a2f777e0efa75ff7ed3b1ba4c69258d5749",
-    "src/meshaxiom/workers/reference_vertex.py": "6db1f34d7838a2be2ceef977b944c72289e51304fd1c4f979c1d532df10b5e9a",
-    "src/meshaxiom/workers/resident.py": "68d2f995bab4cf464e728a1cc2cae9227d5b6a707d2d752f0b719ac611135cf2",
-    "src/meshaxiom/workers/superresolution.py": "503b147de49283df210cadacf4b905226ef9af57e3e5ba85803e14644faf4c34",
-    "src/meshaxiom/workers/topology.py": "607f8e64c9b2b3c6898465dc722b4c60ca51e8795930ea97a53bce2584e5c837",
-    "src/meshaxiom/workers/vertex.py": "3015624fb50b5b14f6cb9263df4ed5fde821356d748dba607a482e0655210028"
-  },
-  "notes": [
-    "Topology and VAE files are unchanged from the prior release.",
-    "Earlier 180K paper and speed measurements do not measure the current 100K vertex weights.",
-    "Cold Docker build and other GPU stacks require target verification."
-  ],
-  "supplemental_source_reviews": [
-    {
-      "status": "PASS",
-      "reviewed_utc": "2026-10-23T02:33:13.637629+00:00",
-      "source_commit": "94f074a3a06cfbdb7dfa0ad9676b98d149b76242",
-      "scope": "Topology-statistics docstring wording and matching packaged source manifest only; original validation evidence below is retained with its original source identities.",
-      "file": "src/meshaxiom/vendor/recipe/mesh_utils90.py",
-      "previous_validated_sha256": "e55d1fb6f9e8421d538e578348c6b8a13823b5993956dc73cdc104715d278aee",
-      "current_sha256": "a2da702f08f09fb989484806ba162adf82d4b9ac5d1334d37e0d5cff14a9568d",
-      "exact_single_docstring_replacement": true,
-      "executable_ast_unchanged": true,
-      "packaged_manifest_entries_verified": 37,
-      "upstream_source_sha256_preserved": true,
-      "cpu_tests": {
-        "status": "PASS",
-        "suite": "tests/test_geometry_contract.py",
-        "passed": 9,
-        "scope": "Source manifest, architecture import isolation, synthetic checkpoint export and geometry serialization contracts; no trained checkpoints."
+    "by_domain": {
+      "new_generator_validation": {
+        "boundary_edges": {
+          "reference_180k": 454.75,
+          "C": 453.7171875,
+          "relative_change_percent": -0.22711654755359634,
+          "paired_UID_ci95_percent": [
+            -5.026801768608793,
+            4.604214708806356
+          ]
+        },
+        "cd": {
+          "reference_180k": 0.05177490843881176,
+          "C": 0.05008636367810272,
+          "relative_change_percent": -3.261318680465808,
+          "paired_UID_ci95_percent": [
+            -6.915464669480059,
+            -0.006430379498575964
+          ]
+        },
+        "components": {
+          "reference_180k": 16.6828125,
+          "C": 16.953125,
+          "relative_change_percent": 1.6203053292123126,
+          "paired_UID_ci95_percent": [
+            -3.369209820786128,
+            6.78993036306151
+          ]
+        },
+        "face_count": {
+          "reference_180k": 6512.984375,
+          "C": 6479.6015625,
+          "relative_change_percent": -0.5125578471850689,
+          "paired_UID_ci95_percent": [
+            -0.8933710398038166,
+            -0.11458604896400507
+          ]
+        },
+        "face_request_relative_error": {
+          "reference_180k": 0.0908919921875,
+          "C": 0.08350839843749999,
+          "relative_change_percent": -8.123481037546721,
+          "paired_UID_ci95_percent": [
+            -12.235969437197516,
+            -3.8321130065692923
+          ]
+        },
+        "hd": {
+          "reference_180k": 0.2958386710111468,
+          "C": 0.2943152807535284,
+          "relative_change_percent": -0.5149395284976044,
+          "paired_UID_ci95_percent": [
+            -3.185544260242282,
+            2.0955327793294654
+          ]
+        },
+        "raw_zero_area_faces": {
+          "reference_180k": 6.6546875,
+          "C": 7.05,
+          "relative_change_percent": 5.940361587227061,
+          "paired_UID_ci95_percent": [
+            -1.7440772971463505,
+            14.087377741812682
+          ]
+        },
+        "rigid_aligned_cd": {
+          "reference_180k": 0.03271930855690558,
+          "C": 0.03178909976841093,
+          "relative_change_percent": -2.842996473708548,
+          "paired_UID_ci95_percent": [
+            -4.964768415207684,
+            -0.802406246624157
+          ]
+        },
+        "vertex_count": {
+          "reference_180k": 3382.059375,
+          "C": 3363.3078125,
+          "relative_change_percent": -0.5544421437012614,
+          "paired_UID_ci95_percent": [
+            -0.8929773692337802,
+            -0.2003571022224815
+          ]
+        }
       },
-      "trained_model_inference_runs": 0,
-      "gpu_test_runs": 0,
-      "historical_evidence_preserved": [
-        "cpu_tests",
-        "cpu_vertex_load",
-        "gpu_identity",
-        "weights",
-        "environment",
-        "source_sha256"
-      ],
-      "note": "The historical 95-test and H200 identity results above were not rerun as part of this supplemental review."
+      "original_dev": {
+        "boundary_edges": {
+          "reference_180k": 294.53125,
+          "C": 307.734375,
+          "relative_change_percent": 4.482758620689653,
+          "paired_UID_ci95_percent": [
+            -7.388203346089158,
+            16.553549322904328
+          ]
+        },
+        "cd": {
+          "reference_180k": 0.04156343570400287,
+          "C": 0.041625543387242114,
+          "relative_change_percent": 0.14942865570966024,
+          "paired_UID_ci95_percent": [
+            -5.691330529437194,
+            6.4352244659397915
+          ]
+        },
+        "components": {
+          "reference_180k": 21.53125,
+          "C": 20.9453125,
+          "relative_change_percent": -2.7213352685050762,
+          "paired_UID_ci95_percent": [
+            -12.448072299277607,
+            7.829031843862342
+          ]
+        },
+        "face_count": {
+          "reference_180k": 6389.359375,
+          "C": 6311.140625,
+          "relative_change_percent": -1.2242033263311303,
+          "paired_UID_ci95_percent": [
+            -2.039342688813737,
+            -0.43162075583429044
+          ]
+        },
+        "face_request_relative_error": {
+          "reference_180k": 0.06940820312500001,
+          "C": 0.0596044921875,
+          "relative_change_percent": -14.124715085685358,
+          "paired_UID_ci95_percent": [
+            -23.06876030330908,
+            -4.16077050577953
+          ]
+        },
+        "hd": {
+          "reference_180k": 0.2688555232182531,
+          "C": 0.2616390562098723,
+          "relative_change_percent": -2.684143112255344,
+          "paired_UID_ci95_percent": [
+            -9.85396437895164,
+            5.136366684819464
+          ]
+        },
+        "raw_zero_area_faces": {
+          "reference_180k": 6.2890625,
+          "C": 5.640625,
+          "relative_change_percent": -10.310559006211184,
+          "paired_UID_ci95_percent": [
+            -24.93981481481481,
+            4.30116935708353
+          ]
+        },
+        "rigid_aligned_cd": {
+          "reference_180k": 0.03188379741461628,
+          "C": 0.03226445147744989,
+          "relative_change_percent": 1.1938793170825912,
+          "paired_UID_ci95_percent": [
+            -5.894202654247532,
+            9.3629959713814
+          ]
+        },
+        "vertex_count": {
+          "reference_180k": 3295.2421875,
+          "C": 3262.3984375,
+          "relative_change_percent": -0.9967021581778646,
+          "paired_UID_ci95_percent": [
+            -1.740157922881923,
+            -0.27279159493498345
+          ]
+        }
+      }
     }
-  ]
+  },
+  "previous_public_model": {
+    "revision": "ef262dbfab57e19b80b377a5b48f2005c3d6c2bb",
+    "ema_steps": {
+      "vertex": 100000,
+      "topology": 10000,
+      "vae": 30000
+    },
+    "paired_comparison_to_current": "unavailable"
+  },
+  "new_gpu_inference_during_packaging": false,
+  "software_tests": {
+    "suite": "MeshAxiom repository CPU tests",
+    "passed": 117,
+    "failed": 0,
+    "gpu_evaluation": false
+  }
 }

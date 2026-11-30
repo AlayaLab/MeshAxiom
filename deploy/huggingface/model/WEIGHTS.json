@@ -5,31 +5,31 @@
   "files": [
     {
       "kind": "vertex",
+      "step": 250000,
       "file": "weights/vertex-ema.pt",
-      "step": 100000,
       "weights": "ema",
-      "tensor_count": 829,
+      "tensor_count": 955,
+      "source_sha256": "1edf632c10d9af9e1f5bd4b749ffeb64b6b2b2aeddb8073c69b1de36de95017d",
+      "source_tensor_layouts_checked": true,
+      "source_storage_crc32_checked": 955,
       "all_tensor_values_and_dtypes_equal": true,
-      "only_metadata_changes": [
-        "inference-only configuration; training paths omitted"
-      ],
-      "source_sha256": "d660061c7ea74a2e3f7fa5f60ef5671fcde13d0f5efd00c7e2fecb68db7b9544",
-      "sha256": "7743cc03ad05abcadab204b8a00f7d312ad2b26d7de1eb64ba009a75c12054f2",
-      "size": 9421814821
+      "tensor_storage_roundtrip_sha256": "ff5ca509a7a5985093b389683dddb1fea1894cf924caaa4f939e8826ccb5d467",
+      "size": 11235426186,
+      "sha256": "93fa2d8e271d426549df11b8ee83c66626c833882786fdb53efd88ad7a76efa6"
     },
     {
       "kind": "topology",
+      "step": 11000,
       "file": "weights/topology-ema.pt",
-      "step": 10000,
       "weights": "ema",
       "tensor_count": 830,
+      "source_sha256": "36838fb39cb96b9754dadef96686db80fc48737372909e4fa8609e57c7c60b84",
+      "source_tensor_layouts_checked": true,
+      "source_storage_crc32_checked": 832,
       "all_tensor_values_and_dtypes_equal": true,
-      "only_metadata_changes": [
-        "v113.version"
-      ],
-      "source_sha256": "3818846563217c1d6819c8c9dbf7d8b8cc43b7a6cd2e96d6b37b576fe147ef45",
-      "sha256": "7fb0c7cc2035616f811326d3e64c1393de39d8f652ab7aa122ab84a987d2a19f",
-      "size": 9423507316
+      "tensor_storage_roundtrip_sha256": "d65b0bcdbfb09565f3f90b234af0bb9852412eacf23a1343bcca0a3010b80839",
+      "size": 9423466261,
+      "sha256": "f31b659ebb6e50b613954bb5f46cd96f3834d81e161064f87d2bb1b6dcff327e"
     },
     {
       "kind": "vae",
@@ -44,5 +44,5 @@
       "size": 446157647
     }
   ],
-  "scope": "All 829 vertex EMA tensors exactly match the evaluated 100K checkpoint; topology and VAE files retain their previous identities."
+  "scope": "The vertex and topology inference archives preserve every evaluated EMA tensor. The topology autoencoder is byte-identical to the preceding public release."
 }

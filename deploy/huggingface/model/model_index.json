@@ -5,8 +5,8 @@
   "model": "MeshAxiom-Base",
   "implementation": "exact",
   "configuration": "config.json",
-  "vertex_step": 100000,
-  "topology_step": 10000,
+  "vertex_step": 250000,
+  "topology_step": 11000,
   "vae_step": 30000,
   "ema_only": true,
   "optimizer_included": false

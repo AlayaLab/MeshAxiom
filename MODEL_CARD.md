@@ -2,7 +2,7 @@
 
 [MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds](https://arxiv.org/abs/2611.36484).
 
-The single released recipe is vertex EMA 100K, topology EMA 10K, topology VAE EMA
+The current recipe is vertex EMA 250K, topology EMA 11K, topology VAE EMA
 30K. Inference uses Sho Kuno's Exact implementation with the same tensors,
 MBR8, 20 DPM++2M steps, and topology CFG 3. Material generation is independent.
 
@@ -17,14 +17,11 @@ They exclude optimizer, raw non-EMA model weights, training RNG and training dat
 
 | Component | Step | Tensors | Bytes | SHA256 |
 | --- | ---: | ---: | ---: | --- |
-| Vertex | 100000 | 829 | 9421814821 | `7743cc03ad05abcadab204b8a00f7d312ad2b26d7de1eb64ba009a75c12054f2` |
-| Topology | 10000 | 830 | 9423507316 | `7fb0c7cc2035616f811326d3e64c1393de39d8f652ab7aa122ab84a987d2a19f` |
-| Vae | 30000 | 343 | 446157647 | `7d6833425af71e923756d2ebdb2863e704857bffb8b365ab0c2f5ec3bfb6f4bd` |
+| Vertex | 250000 | 955 | 11235426186 | `93fa2d8e271d426549df11b8ee83c66626c833882786fdb53efd88ad7a76efa6` |
+| Topology | 11000 | 830 | 9423466261 | `f31b659ebb6e50b613954bb5f46cd96f3834d81e161064f87d2bb1b6dcff327e` |
+| VAE | 30000 | 343 | 446157647 | `7d6833425af71e923756d2ebdb2863e704857bffb8b365ab0c2f5ec3bfb6f4bd` |
 
-All 2,002 EMA tensors retain their original keys, dtypes, shapes and exact values.
-The 100K vertex export removes training-only metadata. Topology and VAE files
-keep their previously verified identities. The complete readback receipt is
-[WEIGHTS.json](deploy/huggingface/model/WEIGHTS.json).
+The inference exports preserve the original EMA keys, shapes, dtypes and values. [Weight manifest](deploy/huggingface/model/WEIGHTS.json)
 
 ## Input and output
 
@@ -49,14 +46,8 @@ uses separately acquired RealESRGAN weights. See [materials](docs/MATERIALS.md).
 
 ## Validation and release status
 
-[VALIDATION.json](VALIDATION.json) records 95 passing CPU tests and one-image H200 reference/Exact identity at 4K and 8K requests, including resident worker reuse.
-Earlier timing and paper results used the previous 180K vertex checkpoint and
-are not measurements of this 100K release. Exact identity does not establish
-identity on every GPU, stack or input. The bundled `verify-exact` command compares
-the newly branded reference against Exact on the target machine.
+**2026-11-30 23:02 JST (14:02 UTC)** — We released the updated MeshAxiom-Base checkpoints for image-to-mesh generation. Vertex diffusion now uses the 250K-step EMA (180K + 70K), topology diffusion uses the 11K-step EMA (10K + 1K), and the topology autoencoder uses the 30K-step EMA. [Model download](https://huggingface.co/AlayaLab/MeshAxiom-Base)
 
-The [MeshAxiom-Base model repository](https://huggingface.co/AlayaLab/MeshAxiom-Base)
-is public. The verified model revision is
-`adb65c712a1c603e9792c35fc927399deac03643`. The authors' code/weight license
-assignment remains pending. An interactive
-Space is not hosted yet.
+On 384 validation objects at 4K and 8K requested faces, mean rigid-aligned Chamfer distance fell by 2.18% and mean face-count error fell from 8.73% to 7.95% relative to the 180K/10K/30K reference. The 95% interval for the raw Chamfer change includes zero. This comparison used the 180K reference and provides no direct comparison to the previous public 100K model. [Validation record](VALIDATION.json)
+
+Use the [previous public model revision](https://huggingface.co/AlayaLab/MeshAxiom-Base/tree/ef262dbfab57e19b80b377a5b48f2005c3d6c2bb) for the 100K/10K/30K checkpoints. See [release terms](LICENSE.md) for the weights and bundled third-party components.

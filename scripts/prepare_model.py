@@ -14,12 +14,10 @@ import os
 from pathlib import Path
 import shutil
 
-SOURCE_SHA = {
-    "vertex": "7743cc03ad05abcadab204b8a00f7d312ad2b26d7de1eb64ba009a75c12054f2",
-    "topology": "7fb0c7cc2035616f811326d3e64c1393de39d8f652ab7aa122ab84a987d2a19f",
-    "vae": "7d6833425af71e923756d2ebdb2863e704857bffb8b365ab0c2f5ec3bfb6f4bd",
-}
-STEPS = {"vertex": 100000, "topology": 10000, "vae": 30000}
+_MODEL_DIR = Path(__file__).resolve().parents[1] / "deploy/huggingface/model"
+_PROFILE = json.loads((_MODEL_DIR / "config.json").read_text())["geometry"]
+SOURCE_SHA = {kind: _PROFILE[kind + "_checkpoint"]["sha256"] for kind in ("vertex", "topology", "vae")}
+STEPS = {kind: _PROFILE[kind + "_checkpoint"]["step"] for kind in SOURCE_SHA}
 
 
 def digest(path):

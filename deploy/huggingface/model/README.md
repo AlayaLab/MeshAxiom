@@ -16,69 +16,57 @@ language:
 
 **MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds**
 
-[Project](https://alaya-lab.github.io/MeshAxiom/) · [Code](https://github.com/AlayaLab/MeshAxiom) · [Paper](https://arxiv.org/abs/2611.36484)
+[Project](https://alaya-lab.github.io/MeshAxiom/) · [Code](https://github.com/AlayaLab/MeshAxiom) · [Paper (arXiv)](https://arxiv.org/abs/2611.36484) · [Paper (Hugging Face)](https://huggingface.co/papers/2611.36484)
 
-Public Base weights for **Exact** image-to-native-mesh inference. This repository
-contains vertex EMA 100K, topology EMA 10K and topology VAE EMA 30K. Install the
-MeshAxiom source package for the Python API, CLI and agent tools. No optimizer,
-training data or alternative inference preset is included.
+MeshAxiom-Base generates a triangle mesh from one image and a target face count. It places vertices on a sparse octree, then predicts which vertices form each triangle.
+
+## Latest release
+
+**2026-11-30 23:02 JST (14:02 UTC)** — We released the updated MeshAxiom-Base checkpoints for image-to-mesh generation. Vertex diffusion now uses the 250K-step EMA (180K + 70K), topology diffusion uses the 11K-step EMA (10K + 1K), and the topology autoencoder uses the 30K-step EMA. [GitHub release](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
 
 ## Usage
+
+Install MeshAxiom on Linux with Python 3.11 or 3.12 and a CUDA build of PyTorch 2.7.
+
+```bash
+git clone https://github.com/AlayaLab/MeshAxiom.git
+cd MeshAxiom
+python -m pip install -e '.[geometry,hub,background,postprocess]'
+```
+
+The example requests 4,000 triangles for the included 512 × 512 cockpit image and keeps its black background. For photos or transparent PNGs, use the default `background="auto"`.
 
 ```python
 from huggingface_hub import HfApi
 from meshaxiom import MeshAxiomPipeline
 
-# Resolve once, then reuse this immutable revision for reproducible runs.
-revision = HfApi().model_info("AlayaLab/MeshAxiom-Base").sha
-
-with MeshAxiomPipeline.from_pretrained(
-    "AlayaLab/MeshAxiom-Base",
-    revision=revision,
-) as model:
-    result = model.generate("image.png", "outputs/object", face_budget=4000)
+model_id = "AlayaLab/MeshAxiom-Base"
+revision = HfApi().model_info(model_id).sha
+with MeshAxiomPipeline.from_pretrained(model_id, revision=revision) as model:
+    result = model.generate(
+        "examples/reference.png",
+        "outputs/cockpit",
+        face_budget=4000,
+        background="keep",
+    )
+    print(result["artifacts"]["mesh_glb"]["path"])
 ```
 
-Use MeshAxiom code version `0.2.0.dev3` for the standard `config.json` entry point.
-The identical `meshaxiom.json` is retained for version `0.2.0.dev2`; the new loader also accepts older pinned snapshots without `config.json`.
-No Hugging Face login is required to download these weights. A local model directory
-can also be used. This repository supplies model data; the source package supplies
-the inference implementation. `model_index.json` is descriptive metadata, not a
-Diffusers pipeline.
+Open `outputs/cockpit/mesh.glb` in a 3D viewer. The GLB uses glTF’s Y-up convention. The same directory contains the Z-up mesh in `mesh.obj` and `mesh.json`. `geometry_report.json` records the actual face count, boundary edges and degenerate faces.
 
-`config.json` contains the actual MeshAxiom inference configuration. Normal Hub
-loads download and read this file; its standard name also enables the Hub's
-download statistics. These statistics are Hub requests, not unique users or completed generations.
+## Weights and inference
 
-Input is a 512×512 RGB image on a black background. The recipe uses MBR8, 20
-DPM++2M steps and topology CFG 3. The requested face budget guides generation;
-actual face counts can differ. OBJ/JSON coordinates are Z-up, and exported GLB
-files include a transform into glTF's Y-up frame.
+On 384 validation objects at 4K and 8K requested faces, mean rigid-aligned Chamfer distance fell by 2.18% and mean face-count error fell from 8.73% to 7.95% relative to the 180K/10K/30K reference. The 95% interval for the raw Chamfer change includes zero. This comparison used the 180K reference and provides no direct comparison to the previous public 100K model. [Evaluation and checkpoint verification](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/VALIDATION.json)
 
-## Verification and limitations
+File sizes and SHA-256 hashes are in the [weight manifest](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/WEIGHTS.json). The [previous public 100K release](https://huggingface.co/AlayaLab/MeshAxiom-Base/tree/ef262dbfab57e19b80b377a5b48f2005c3d6c2bb) is available at its original revision.
 
-All 829 vertex EMA tensors exactly match the evaluated 100K checkpoint. The
-unchanged topology and VAE files contain another 1,173 tensors. The vertex model
-loaded strictly on CPU and both geometry stages passed the GPU check below.
-Version `0.2.0.dev2` passes 95 CPU tests. See `WEIGHTS.json`, `VALIDATION.json`
-and `SHA256SUMS` for model identities and the scope of verification.
-
-Sho Kuno contributed the Exact acceleration. His tested platform is H200 with
-NVIDIA PyTorch 25.03. This integrated release also passed a bounded H200 check: one image at 4K and 8K requests, with all four geometry files identical to the reference and resident workers reused between requests. This covers only the recorded inputs, seeds, weights and stack. A cold Docker build remains unverified; run `meshaxiom verify-exact` on your target setup.
-Geometry can have open boundaries or degenerate faces. Earlier paper results and
-speed measurements used the previous 180K vertex checkpoint; they are not
-measurements of this 100K release.
+Exact inference selects one of eight coarse vertex layouts (MBR8), uses 20 DPM++2M sampling steps and sets the topology guidance scale to 3. [Inference settings](https://github.com/AlayaLab/MeshAxiom/blob/main/docs/EXACT.md)
 
 ## License
 
-The authors' standalone release license is pending; see `LICENSE.md`. These
-checkpoints contain frozen DINOv3 tensors subject to `external/dinov3/LICENSE.md`.
-The included architecture and processor configurations avoid a separate backbone
-weight download. Third-party terms and notices are retained.
+The authors’ license for the code and weights is pending. DINOv3’s terms apply to the bundled backbone weights. [Release terms](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/LICENSE.md) · [DINOv3 license](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/external/dinov3/LICENSE.md)
 
-## Paper
-
-[arXiv:2611.36484](https://arxiv.org/abs/2611.36484) · [PDF](https://arxiv.org/pdf/2611.36484)
+## Citation
 
 ```bibtex
 @misc{yu2026meshaxiomagentnative3dfoundation,
@@ -94,4 +82,4 @@ weight download. Third-party terms and notices are retained.
 
 ## Acknowledgements
 
-MeshAxiom-Base's geometry pipeline is a paper-based reimplementation of the two-stage vertex and topology diffusion framework in [Nexus](https://arxiv.org/abs/2607.13563). MeshAxiom builds on this foundation with Exact inference acceleration, agent/tool interfaces, and downstream 3D workflows. We thank the Nexus authors for their foundational work.
+MeshAxiom-Base reimplements the two-stage vertex and topology diffusion method described in [Nexus](https://arxiv.org/abs/2607.13563). We thank the Nexus authors for this work and Sho Kuno for the Exact inference acceleration.
