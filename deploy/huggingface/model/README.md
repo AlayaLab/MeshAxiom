@@ -22,7 +22,7 @@ MeshAxiom-Base generates a triangle mesh from one image and a target face count.
 
 ## Latest release
 
-**2026-11-30 23:02 JST (14:02 UTC)** — We released the updated MeshAxiom-Base checkpoints for image-to-mesh generation. Vertex diffusion now uses the 250K-step EMA (180K + 70K), topology diffusion uses the 11K-step EMA (10K + 1K), and the topology autoencoder uses the 30K-step EMA. [GitHub release](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
+**2026-11-30** — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance. [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base) · [Release notes](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
 
 ## Usage
 

@@ -23,7 +23,7 @@ Explore 123 downloadable meshes and 19 assemblies in the [3D asset library](http
 
 ## Release Status
 
-**2026-11-30 23:02 JST (14:02 UTC)** — We released the updated MeshAxiom-Base checkpoints for image-to-mesh generation. Vertex diffusion now uses the 250K-step EMA (180K + 70K), topology diffusion uses the 11K-step EMA (10K + 1K), and the topology autoencoder uses the 30K-step EMA. [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base) · [Release notes](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
+**2026-11-30** — We released updated MeshAxiom-Base checkpoints with improved image-to-mesh performance. [Model weights](https://huggingface.co/AlayaLab/MeshAxiom-Base) · [Release notes](https://github.com/AlayaLab/MeshAxiom/releases/tag/base-250k-11k-30k)
 
 - [x] Project website and Space Saga showcase
 - [x] Interactive 3D asset library and asset downloads
