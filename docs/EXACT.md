@@ -19,6 +19,11 @@ The parent serializes requests and holds the GPU lease while the models are
 resident, including the interval between calls. Worker failures and finite
 request timeouts close both workers; a partially failed CUDA context is not reused.
 Material operations first close the geometry workers to release their memory.
+For devices that cannot hold both geometry workers at once, set
+`runtime.geometry_worker_residency` to `"sequential"` in a local config.
+This closes the vertex worker before loading topology and closes a prior
+topology worker before the next request's vertex stage. The default remains
+`"resident"`; see [the ROCm smoke test](ROCM.md) for one measured example.
 
 The packaged reference path is a verification diagnostic, with the same local
 model construction, preparation and output formatting as Exact. `verify-exact`
