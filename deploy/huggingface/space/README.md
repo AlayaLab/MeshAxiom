@@ -11,7 +11,7 @@ pinned: false
 MeshAxiom image-to-mesh demo using Exact inference.
 
 Prepare a Docker Space from the repository root: copy this README and Dockerfile
-to the root of that Space while keeping `src/`, `pyproject.toml`, and
+to the root of that Space while keeping `src/`, `pyproject.toml`, `LICENSE`, `LICENSE.md`, `docs/THIRD_PARTY.md`, and
 `deploy/huggingface/space/app.py`. Set `MESHAXIOM_MODEL_ID` to the actual published
 model and `MESHAXIOM_MODEL_REVISION` to its full commit SHA, or mount a prepared
 model directory and set `MESHAXIOM_MODEL_DIR`.

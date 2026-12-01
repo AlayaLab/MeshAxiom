@@ -7,6 +7,7 @@ name = "meshaxiom"
 version = "0.2.0.dev4"
 description = "MeshAxiom Exact image-to-mesh inference and independent texturing"
 readme = "README.md"
+license = {file = "LICENSE.md"}
 requires-python = ">=3.11,<3.13"
 dependencies = ["numpy>=1.26,<1.27", "Pillow>=11", "trimesh>=4", "scipy>=1.11", "PyYAML>=6"]
 
@@ -22,6 +23,9 @@ test = ["pytest>=8", "jsonschema>=4.18"]
 
 [project.scripts]
 meshaxiom = "meshaxiom.cli:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "LICENSE.md", "docs/THIRD_PARTY.md"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

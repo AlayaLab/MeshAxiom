@@ -60,6 +60,4 @@ See [Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker) for the
 container port and runtime hardware requirements.
 
 The code and model weights are public. The Docker
-Space remains a deployment template. The staging scripts do not upload or create a Space. The authors'
-license assignment and validation scope are tracked in
-`docs/RELEASE_PREPARATION.md`.
+Space remains a deployment template. The staging scripts do not upload or create a Space. See the [code license and scope](../LICENSE.md), [model weight terms](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/LICENSE.md) and [release validation notes](RELEASE_PREPARATION.md).

@@ -87,8 +87,11 @@ Open `http://127.0.0.1:7860` to upload an image and download the generated mesh.
 - [Exact inference](docs/EXACT.md)
 - [Loading a pinned model revision from Hugging Face](docs/HUGGINGFACE.md)
 
+## License
+
+The authors' original MeshAxiom code is licensed under Apache-2.0. Model weights
+and third-party components have separate terms. [Code license and scope](LICENSE.md) · [Model weight terms](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/LICENSE.md) · [Third-party notices](docs/THIRD_PARTY.md)
+
 ## Acknowledgements
 
-MeshAxiom-Base’s geometry pipeline reimplements the two-stage vertex and topology diffusion method described in [Nexus](https://arxiv.org/abs/2607.13563). We thank the Nexus authors for this foundation and Sho Kuno for the Exact inference acceleration.
-
-[License](LICENSE.md) · [Third-party notices](docs/THIRD_PARTY.md)
+MeshAxiom-Base’s geometry pipeline reimplements the two-stage vertex and topology diffusion method described in [Nexus](https://arxiv.org/abs/2607.13563). We thank the Nexus authors for this foundation.

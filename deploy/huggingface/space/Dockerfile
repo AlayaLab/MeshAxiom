@@ -7,7 +7,8 @@ ENV PIP_NO_CACHE_DIR=1 \
 
 # Build context: repository root. No model weights or authentication are baked in.
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE LICENSE.md ./
+COPY docs/THIRD_PARTY.md ./docs/THIRD_PARTY.md
 COPY src/ ./src/
 COPY deploy/huggingface/space/app.py ./app.py
 RUN python -m pip install 'numpy==1.26.4' 'scipy==1.15.2' 'Pillow==11.1.0' \

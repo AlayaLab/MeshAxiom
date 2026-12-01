@@ -64,7 +64,7 @@ Exact inference selects one of eight coarse vertex layouts (MBR8), uses 20 DPM++
 
 ## License
 
-The authors’ license for the code and weights is pending. DINOv3’s terms apply to the bundled backbone weights. [Release terms](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/LICENSE.md) · [DINOv3 license](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/external/dinov3/LICENSE.md)
+The MeshAxiom authors' original code is licensed under Apache-2.0. The authors have not issued a separate public license for their own model weights. The vertex and topology checkpoints include frozen DINOv3 tensors covered by Meta's license. [Code license](https://github.com/AlayaLab/MeshAxiom/blob/main/LICENSE.md) · [Model weight terms](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/LICENSE.md) · [DINOv3 license](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/external/dinov3/LICENSE.md)
 
 ## Citation
 
@@ -82,4 +82,4 @@ The authors’ license for the code and weights is pending. DINOv3’s terms app
 
 ## Acknowledgements
 
-MeshAxiom-Base reimplements the two-stage vertex and topology diffusion method described in [Nexus](https://arxiv.org/abs/2607.13563). We thank the Nexus authors for this work and Sho Kuno for the Exact inference acceleration.
+MeshAxiom-Base reimplements the two-stage vertex and topology diffusion method described in [Nexus](https://arxiv.org/abs/2607.13563). We thank the Nexus authors for this work.

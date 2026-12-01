@@ -12,7 +12,7 @@ source repository. The separate model payload contains only the accepted EMA
 checkpoints and required metadata. Material and
 texture enhancement interfaces remain independent.
 
-The [versioned model](https://huggingface.co/AlayaLab/MeshAxiom-Base/tree/base-250k-11k-30k) includes the weight manifest, file checksums and validation record. The [previous public release](https://huggingface.co/AlayaLab/MeshAxiom-Base/tree/ef262dbfab57e19b80b377a5b48f2005c3d6c2bb) remains available at its fixed revision. The authors’ license and embedded DINOv3 terms are documented in [LICENSE.md](../LICENSE.md).
+The [versioned model](https://huggingface.co/AlayaLab/MeshAxiom-Base/tree/base-250k-11k-30k) includes the weight manifest, file checksums and validation record. The [previous public release](https://huggingface.co/AlayaLab/MeshAxiom-Base/tree/ef262dbfab57e19b80b377a5b48f2005c3d6c2bb) remains available at its fixed revision. See the [source license and scope](../LICENSE.md) and the [weight terms](https://huggingface.co/AlayaLab/MeshAxiom-Base/blob/main/LICENSE.md) for the embedded DINOv3 components.
 
 GitHub source/wheel archives must contain no model checkpoints, runtime outputs,
 private infrastructure paths, credentials, obsolete package names or development

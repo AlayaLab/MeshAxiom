@@ -1,9 +1,10 @@
-# MeshAxiom licensing
+# MeshAxiom-Base model weight terms
 
-The MeshAxiom code and Base model weights are publicly available. The authors'
-standalone code/weight license has not yet been assigned. This release note does
-not assign an MIT, Apache-2.0 or other general license.
+These terms cover the vertex, topology and VAE checkpoints distributed in this
+repository. The MeshAxiom authors have not issued a separate public license for
+their own parameters in these checkpoints. The [Apache-2.0 source code grant](https://github.com/AlayaLab/MeshAxiom/blob/main/LICENSE.md)
+applies only to the authors' original MeshAxiom code.
 
-The three EMA checkpoints contain frozen DINOv3 backbone tensors. Their use and
-redistribution remain subject to `external/dinov3/LICENSE.md`. Preserve that license
-and all applicable third-party notices.
+The vertex and topology checkpoints each include frozen DINOv3 backbone tensors.
+Use and redistribution of those tensors are subject to the [DINOv3 License](external/dinov3/LICENSE.md).
+Include a copy of that license when redistributing DINOv3 materials.
