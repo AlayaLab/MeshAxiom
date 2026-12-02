@@ -16,7 +16,10 @@ language:
 
 **MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds**
 
-[Project](https://alaya-lab.github.io/MeshAxiom/) · [Code](https://github.com/AlayaLab/MeshAxiom) · [3D Assets](https://huggingface.co/datasets/AlayaLab/MeshAxiom-Assets) · [Paper (arXiv)](https://arxiv.org/abs/2611.36484) · [Paper (Hugging Face)](https://huggingface.co/papers/2611.36484)
+🌐 **[Project](https://alaya-lab.github.io/MeshAxiom/)**<br>
+💻 **[Code](https://github.com/AlayaLab/MeshAxiom)**<br>
+🧊 **[3D Assets](https://huggingface.co/datasets/AlayaLab/MeshAxiom-Assets)**<br>
+📄 **[Paper (arXiv)](https://arxiv.org/abs/2611.36484)** · **[Paper (Hugging Face)](https://huggingface.co/papers/2611.36484)**
 
 MeshAxiom-Base generates a triangle mesh from one image and a target face count. It places vertices on a sparse octree, then predicts which vertices form each triangle.
 
