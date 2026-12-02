@@ -85,6 +85,7 @@ Open `http://127.0.0.1:7860` to upload an image and download the generated mesh.
 - [Agent tools and local HTTP API](docs/AGENT_USAGE.md)
 - [Texture generation with Pixal3D and 2× upscaling with Real-ESRGAN](docs/MATERIALS.md)
 - [Exact inference](docs/EXACT.md)
+- [ROCm geometry smoke test and sequential low-VRAM workers](docs/ROCM.md)
 - [Loading a pinned model revision from Hugging Face](docs/HUGGINGFACE.md)
 
 ## License

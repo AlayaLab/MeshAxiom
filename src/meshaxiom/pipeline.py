@@ -96,11 +96,22 @@ class MeshAxiomPipeline:
                            "output_dir": str(output), "device": runtime["device"], **options}
                 write_json(output / "request.json", request)
                 stages = ["vertex", "topology"] if operation == "geometry" else [operation]
+                sequential = operation == "geometry" and runtime["geometry_worker_residency"] == "sequential"
+                if sequential:
+                    # A previous topology worker must not overlap the next vertex load.
+                    self._close_models()
                 for stage in stages:
                     status["stage"] = stage
                     write_json(output / "status.json", status)
                     _space_guard(output, runtime)
                     self._run_worker(stage, output / "request.json", output)
+                    if sequential and stage == "vertex":
+                        # The vertex output is on disk; release its CUDA graph pool
+                        # before the topology model and bf16 copy are allocated.
+                        worker = self._workers.get("vertex")
+                        if worker is not None:
+                            worker.close()
+                            del self._workers["vertex"]
                 report_file = output / ("geometry_report.json" if operation == "geometry" else "report.json")
                 if not report_file.is_file():
                     raise MeshAxiomError("Worker did not produce its completion report")

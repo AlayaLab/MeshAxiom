@@ -50,6 +50,10 @@ def load_config(value):
         runtime[name] = resolved or value
     runtime.setdefault("device", "cuda:0")
     runtime.setdefault("timeout_seconds", 3600)
+    runtime.setdefault("geometry_worker_residency", "resident")
+    residency = runtime["geometry_worker_residency"]
+    if not isinstance(residency, str) or residency not in {"resident", "sequential"}:
+        raise MeshAxiomError("runtime.geometry_worker_residency must be resident or sequential")
     runtime.setdefault("gpu_lock_directory", os.environ.get("MESHAXIOM_LOCK_DIRECTORY", str(Path(tempfile.gettempdir()) / "meshaxiom-gpu-locks")))
     runtime.setdefault("gpu_lock_pattern", "cuda-{index}.lock")
     for name in ["gpu_lock_directory", "gpu_lock_pattern", "scratch_directory"]:
