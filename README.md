@@ -53,6 +53,8 @@ meshaxiom generate --config models/MeshAxiom-Base/config.json \
   --face-budget 4000 --output outputs/cockpit
 ```
 
+If you run out of GPU memory, set [`runtime.geometry_worker_residency`](docs/ROCM.md#release-one-geometry-worker-before-loading-the-next) to `"sequential"` in your local `config.json`.
+
 Open `outputs/cockpit/mesh.glb` in a 3D viewer. The GLB uses glTF’s Y-up convention. The same directory contains the Z-up mesh in `mesh.obj` and `mesh.json`, along with the `vertices.npz` and `topology.npz` arrays.
 
 ### Python
