@@ -17,6 +17,9 @@ from meshaxiom_core.models.topo_dit import TopologyModel
 
 KNN_K = 8; F_KNN = KNN_K + 3 * KNN_K + 1 + 6 + 2   # 41
 F_KNN_V113 = KNN_K + 6 + 1                          # 15 (parent layout)
+# cuSOLVER's workspace for a batch of 3x3 eigenproblems grows by ~260 KB per matrix (3.6 GB at 14k vertices).
+# Solved this many at a time, the values and vectors are bit-for-bit the same.
+EIGH_CHUNK = 1024
 VERSION = 'meshaxiom-topology-richknn-v118'
 
 
@@ -40,7 +43,8 @@ def knn_features(coords, lengths, k=KNN_K, chunk=4096):
         c0 = k + 3 * k; f[:, c0] = torch.log1p((dk < 4.0).sum(1).float())
         if kk >= 3:
             q = off - off.mean(1, keepdim=True); cov = q.transpose(1, 2) @ q / kk          # (n,3,3)
-            ev, evec = torch.linalg.eigh(cov + 1e-6 * torch.eye(3, device=dev))             # ascending
+            parts = [torch.linalg.eigh(c) for c in (cov + 1e-6 * torch.eye(3, device=dev)).split(EIGH_CHUNK)]
+            ev = torch.cat([p[0] for p in parts]); evec = torch.cat([p[1] for p in parts])   # ascending
             nrm = evec[:, :, 0]                                                            # smallest-eigenvalue direction
             nn_t = nrm[:, :, None] * nrm[:, None, :]
             iu = torch.triu_indices(3, 3, device=dev); f[:, c0 + 1:c0 + 7] = nn_t[:, iu[0], iu[1]]
