@@ -236,7 +236,7 @@
       "source_group": "production-recipe",
       "source_sha256": "99c9af85ae8ae9c4f1c8db32c7d3f56e9de3cb3d5dacb26678f175433c06f022",
       "packaged_file": "recipe/model118rich.py",
-      "packaged_sha256": "d4362d08a060e5b757f3a34c9f437ba1f29b38a212102a45004cce9bc5ee2469",
+      "packaged_sha256": "c5b4e5f69429382e0c754d2f83be24cd021544c101dee106ce4a4468645c0512",
       "modification": "MeshAxiom module and display names; original model/sampling arithmetic retained; kNN eigendecomposition solved in chunks to bound GPU memory"
     },
     {
